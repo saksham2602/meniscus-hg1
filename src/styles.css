@@ -449,7 +449,8 @@ main {
 }
 .input__lede {
   margin-top: 28px;
-  max-width: 32ch;
+  /* Ends before the jig, which starts about a third of the way across. */
+  max-width: min(32ch, calc(32vw - var(--frame) - 12px));
   color: #cbd2d6;
 }
 .input__lede b {
@@ -1379,6 +1380,7 @@ main {
   .input__lede {
     margin-top: 14px;
     font-size: 1.0625rem;
+    max-width: 32ch;
   }
   .input__sheet {
     display: none;
