@@ -2,7 +2,7 @@
 
 A concept launch site for an invented game controller. It's styled as a factory end-of-line test station, and you are the tester. Plug in a real controller and the site tests it.
 
-Live: https://meniscus-hg1.vercel.app
+Live: https://hg1-meniscus.vercel.app
 
 ## What's in it
 
