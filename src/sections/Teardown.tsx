@@ -16,12 +16,13 @@ export function Teardown() {
   const labels = useRef<(HTMLDivElement | null)[]>([]);
   const lines = useRef<(SVGPolylineElement | null)[]>([]);
   const dots = useRef<(SVGCircleElement | null)[]>([]);
+  const note = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     let raf = 0;
     // Labels form a parts list down the right edge, like a drawing's bill of materials,
     // sorted by where their part sits so the leader lines don't cross. On phones only
-    // the newest part is captioned, at the bottom.
+    // the newest part is captioned, at the bottom, clear of the concept note.
     const frame = () => {
       raf = requestAnimationFrame(frame);
       const tp = live.progress.teardown;
@@ -52,7 +53,7 @@ export function Teardown() {
       const heights = order.map((i) => labels.current[i]?.offsetHeight ?? 80);
       const gap = 10;
       const total = heights.reduce((s, h) => s + h + gap, -gap);
-      const top = narrow ? innerHeight - frameX - total : Math.max(96, Math.min(innerHeight - frameX - total, (innerHeight - total) / 2));
+      const top = narrow ? (note.current?.offsetTop ?? innerHeight - frameX) - 16 - total : Math.max(96, Math.min(innerHeight - frameX - total, (innerHeight - total) / 2));
       let y = top;
       order.forEach((i, k) => {
         const el = labels.current[i]!;
@@ -105,7 +106,7 @@ export function Teardown() {
             </li>
           ))}
         </ol>
-        <p className="teardown__note">HG-1 is a concept. Every figure here is a design target, not a measurement.</p>
+        <p ref={note} className="teardown__note">HG-1 is a concept. Every figure here is a design target, not a measurement.</p>
       </div>
     </section>
   );

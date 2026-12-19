@@ -108,7 +108,7 @@ It refuses two defaults. One is the gaming-hardware look: a black void, RGB neon
 
 ### Shell finishes
 
-Seven finishes are poured onto the controller: four plain anodises and three special runs. A special run has a second colour, a pattern drawn by the shell shader in the shell's own coordinates, and a tinted back shell. Their names, colours and material values are in the front matter. A new special run should have its own pattern and an original name, and should not recreate an existing character's costume.
+Seven finishes are poured onto the controller: four plain anodises and three special runs. The page opens in Ichor. A special run has a second colour, a pattern drawn by the shell shader in the shell's own coordinates, and a tinted back shell. Their names, colours and material values are in the front matter. A new special run should have its own pattern and an original name, and should not recreate an existing character's costume.
 
 ## Typography
 

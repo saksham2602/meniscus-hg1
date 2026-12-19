@@ -24,6 +24,8 @@ export const FINISHES = [
   { id: 'magma', name: 'Magma', note: 'Obsidian, cracks that glow', color: '#0d0c0b', accent: '#ff5416', back: '#0c0b0a', pattern: 3, metalness: 0.2, roughness: 0.42, special: true },
 ] as const;
 export type FinishId = (typeof FINISHES)[number]['id'];
+/** What the controller wears when the page opens. */
+const FIRST_FINISH: FinishId = 'ichor';
 
 /** The checks on the test sheet, in print order. */
 export const CHECKS = [
@@ -53,7 +55,7 @@ export const live = {
   flood: 0,
   /** Seconds of the last finish change, for the pour. */
   pourAt: -10,
-  pourFrom: 'raw' as FinishId,
+  pourFrom: FIRST_FINISH as FinishId,
   /** Pointer, -1..1. */
   px: 0,
   py: 0,
@@ -83,7 +85,7 @@ interface Discrete {
 const subs = new Set<() => void>();
 let state: Discrete = {
   station: 'input',
-  finish: 'raw',
+  finish: FIRST_FINISH,
   quality: 'full',
   reduced: false,
   tested: Object.fromEntries(CHECKS.map((c) => [c.id, 0])) as Record<CheckId, number>,
